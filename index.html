@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#02060c">
+<title>Jarvis Watch – installa Jarvis sul tuo orologio</title>
+<meta name="description" content="Il prompt per installare Jarvis sull'orologio Waveshare ESP32-S3-Touch-AMOLED-2.06 con Claude Code.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--c1:#2ea8ff;--rgb1:46,168,255;--ink:#cfe8ff;--dim:#7da2c2;--ok:#35f2a0;--warn:#ffb347;--bg:#02060c;--bg2:#06182a;
+  --vetro:rgba(8,26,44,.62);--bordo:rgba(46,168,255,.28);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(ellipse at 50% 0%,var(--bg2) 0%,var(--bg) 60%) fixed;color:var(--ink);
+  font:16px/1.6 -apple-system,system-ui,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:820px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 28px) 18px 60px}
+.alto{text-align:center;margin-bottom:26px}
+h1{font:800 clamp(26px,7vw,44px) Orbitron,Menlo,monospace;letter-spacing:.22em;margin:14px 0 6px;color:var(--c1);
+  text-shadow:0 0 22px rgba(var(--rgb1),.55)}
+.sotto{color:var(--dim)}
+.globo{width:120px;height:120px;margin:0 auto;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(var(--rgb1),.55),rgba(var(--rgb1),.08) 55%,transparent 70%);
+  box-shadow:0 0 60px rgba(var(--rgb1),.35);animation:respira 4s ease-in-out infinite}
+@keyframes respira{50%{transform:scale(1.07);box-shadow:0 0 90px rgba(var(--rgb1),.5)}}
+section{background:var(--vetro);border:1px solid var(--bordo);border-radius:18px;padding:18px 20px;margin:14px 0;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+h2{margin:0 0 10px;font:600 12px Orbitron,Menlo,monospace;letter-spacing:.3em;color:var(--c1)}
+ol,ul{margin:0;padding-left:22px}li{margin:6px 0}
+a{color:var(--c1)}
+.tasto{display:inline-block;border:1px solid var(--c1);color:var(--ink);background:rgba(var(--rgb1),.14);border-radius:24px;
+  padding:11px 22px;font:600 13px Orbitron,Menlo,monospace;letter-spacing:.15em;text-decoration:none;cursor:pointer}
+.tasto:hover{background:rgba(var(--rgb1),.28)}
+.avviso{border-color:rgba(255,179,71,.45)}.avviso h2{color:var(--warn)}
+.riga{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+pre{margin:0;max-height:420px;overflow:auto;white-space:pre-wrap;word-wrap:break-word;background:rgba(2,8,16,.75);
+  border:1px solid var(--bordo);border-radius:12px;padding:14px;font:13px/1.55 Menlo,ui-monospace,monospace;color:#bcd9f2}
+#fatto{color:var(--ok);font-size:14px;opacity:0;transition:opacity .3s}
+footer{text-align:center;color:var(--dim);font-size:13px;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+  <div class="alto">
+    <div class="globo"></div>
+    <h1>JARVIS WATCH</h1>
+    <div class="sotto">Jarvis al polso: tieni il dito sul globo, parla, e ti risponde dall'orologio.</div>
+  </div>
+
+  <section>
+    <h2>COSA SERVE</h2>
+    <ul>
+      <li><b>Jarvis già installato</b> sul computer (Mac, Windows o mini PC) e funzionante:
+        <a href="https://github.com/AndreaBuzzatti/jarvis-base">si scarica gratis qui</a>.</li>
+      <li>L'orologio <b>Waveshare ESP32-S3-Touch-AMOLED-2.06</b> e il suo cavo USB-C.</li>
+      <li><b>Claude Code</b> (o un'altra AI che lavora sui file del computer).</li>
+      <li>Il nome e la password del <b>Wi-Fi di casa</b>. Per ora l'orologio funziona in casa.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>COME SI FA</h2>
+    <ol>
+      <li>Apri Claude Code <b>dentro la cartella di Jarvis</b>.</li>
+      <li>Premi <b>Copia il prompt</b> qui sotto e incollalo.</li>
+      <li>Segui l'AI <b>un passo alla volta</b>: ti dice cosa provare e aspetta la tua risposta.</li>
+      <li>Prima di caricare il nuovo software, l'AI salva la copia di quello di fabbrica: potrai sempre tornare indietro.</li>
+    </ol>
+  </section>
+
+  <section class="avviso">
+    <h2>IMPORTANTE</h2>
+    <ul>
+      <li><b>Non scrivere mai password e chiavi in chat.</b> L'AI te le fa scrivere direttamente in un file.</li>
+      <li>Non serve saper programmare, ma ci vuole un po' di pazienza: la prima installazione richiede tempo.</li>
+      <li>Progetto personale condiviso così com'è, senza garanzia né assistenza.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="riga"><h2 style="margin:0">IL PROMPT</h2>
+      <span><span id="fatto">Copiato ✓</span> <button class="tasto" id="copia">Copia il prompt</button></span></div>
+    <pre id="prompt">Voglio installare «Jarvis Mobile» sul mio orologio. Sei in questa cartella, dove c&#x27;è il mio Jarvis (il progetto jarvis-base di Andrea Buzzatti: assistente in italiano, server Python `server.py` sulla porta 8765, cervello Groq/Gemini, voce Kokoro locale, `.env` con le impostazioni). L&#x27;orologio è un **Waveshare ESP32-S3-Touch-AMOLED-2.06** (ESP32-S3, 16 MB flash, 8 MB PSRAM, schermo AMOLED 410×502 QSPI con touch, microfono e altoparlante, due tasti laterali BOOT e PWR, batteria).
+
+## Chi sono e come devi lavorare
+- **Non sono un programmatore.** Parlami in italiano semplice, frasi brevi, niente termini tecnici senza spiegarli.
+- Prima di cominciare guarda **su quale computer** siamo (Mac, Windows o Linux) e quale versione di Jarvis ho (c&#x27;è `telefono.py`? allora è MARK II, se no è il Base). Dimmelo in una riga.
+- **Un passo alla volta**: fai un pezzo, dimmi cosa devo provare io, aspetta che ti dica com&#x27;è andata. Ogni comando che devo lanciare io: pronto da incollare, uno solo, e dimmi dove incollarlo (Terminale o PowerShell).
+- **Segreti**: non mostrarmi mai il contenuto del file `.env` né password e chiavi, e non chiedermele in chat. Password del Wi-Fi e chiave dell&#x27;orologio vanno in file che non finiscono mai su GitHub (aggiungili a `.gitignore`).
+- **Non toccare il resto di Jarvis**: aggiungi file nuovi e solo le poche righe necessarie in `server.py`. Prima di modificare un file esistente, fanne una copia (`nomefile.prima_orologio`).
+- Usa solo cose **gratuite**. Niente servizi a pagamento, niente account nuovi.
+- Se qualcosa non è chiaro o un passo fallisce due volte, **fermati e spiegami** invece di tentare a caso.
+
+## Cosa deve fare l&#x27;orologio (prima versione: in casa, sul Wi-Fi di casa)
+1. **Pagina principale**: ora grande e un globo/nucleo animato con i colori di Jarvis: azzurro a riposo, arancione mentre ascolta, pensa o parla, rosso se c&#x27;è un errore. 2. **Parlare**: tengo il dito sul globo e parlo (massimo 15 secondi); quando alzo il dito l&#x27;audio va a Jarvis, sullo schermo compaiono la frase capita e la risposta, e la risposta **si sente dall&#x27;altoparlante** dell&#x27;orologio, pezzo per pezzo, mentre arriva. Un tocco o un tasto laterale mentre parla = zitto. 3. **Seconda pagina** (scorro in su): le informazioni di casa. Con MARK II: gli stessi riquadri del telefono, presi da `GET /telefono/dati` (avvisi, meteo, agenda, casa: solo quelli che ci sono). Con il Base: meteo (se nel `.env` ci sono LAT e LON) e lo stato dei servizi da `/stato`. 4. **Terza pagina**: gli avvisi (per esempio email importanti), con una breve vibrazione o un suono quando ne arriva uno. 5. **Batteria**: schermo spento dopo 20 secondi senza tocchi; il primo tocco lo riaccende soltanto (non deve far partire comandi per sbaglio).
+
+## Parte 1 – Il computer (il server di Jarvis)
+Crea un file nuovo `orologio.py` e aggiungi a `server.py` solo le righe per queste strade:
+- `POST /orologio/parla`: riceve audio grezzo **PCM 16 bit, 16 kHz, mono**. Lo trascrive con lo **stesso metodo che Jarvis usa già per i vocali di Telegram** (guarda `telegram_bot.py`: Whisper di Groq, poi Gemini di riserva), lo passa al cervello come fa `/chat` e risponde `{&quot;sentito&quot;: ..., &quot;risposta&quot;: ..., &quot;pezzi&quot;: [...]}` (i pezzi come li divide già `server.py` per la voce).
+- `POST /orologio/voce` con `{&quot;text&quot;: &quot;...&quot;}`: la voce di Jarvis per quel pezzo, **convertita in PCM 16 bit, 16 kHz, mono** (la voce di Kokoro esce a un&#x27;altra frequenza: va ricampionata).
+- `GET /orologio/stato`: un JSON piccolo per la seconda pagina (con MARK II riusa `telefono.dati`, con il Base meteo + servizi). Testi corti: lo schermo è piccolo.
+- `GET /orologio/avvisi?dopo=N`: gli avvisi arrivati dopo il numero N. **Sicurezza**: tutte queste strade vogliono l&#x27;intestazione `X-Orologio` uguale a `OROLOGIO_TOKEN` del `.env` (crea tu una chiave lunga e casuale e scrivila nel `.env` senza mostrarmela; confronto a tempo costante). Senza la chiave giusta: errore 403. Per farle arrivare all&#x27;orologio nel `.env` serve `JARVIS_HOST=0.0.0.0` (solo rete di casa: **mai aprire la porta del modem verso internet**). Dimmi tu come riavviare Jarvis. **Prova la Parte 1 prima di toccare l&#x27;orologio**: con un piccolo script che manda un file audio di prova e la chiave, controlla che Jarvis capisca la frase, risponda e che la voce torni nel formato giusto. Dimmi il risultato.
+
+## Parte 2 – L&#x27;orologio (il firmware)
+- Usa **ESP-IDF 5.5** con **LVGL 9** e i componenti ufficiali di **Waveshare per questo modello** (esempi su github.com/waveshareteam, cartella dell&#x27;ESP32-S3-Touch-AMOLED-2.06). Installa ESP-IDF nel modo ufficiale per il mio sistema (su Windows l&#x27;installatore di Espressif, su Mac/Linux lo script `install.sh`) e dimmi quanto spazio e tempo serve prima di cominciare.
+- **Lezioni già imparate su questo orologio (seguile):**
+  - Per lo schermo usa il componente della scheda **copiato dall&#x27;esempio di fabbrica di Waveshare** (con `override_path`): la versione 2.0.1 del catalogo dei componenti configura lo schermo QSPI come RGB, e lo schermo mostra solo strisce.
+  - La RAM interna è poca: tabelle e immagini grandi (per esempio i punti del globo) vanno in **PSRAM** (`EXT_RAM_BSS_ATTR` o allocazione in SPIRAM), se no Wi-Fi e schermo si fermano per memoria esaurita.
+  - Audio: usa il codec, il microfono e l&#x27;altoparlante come negli esempi audio di Waveshare per questa scheda; registra a 16 kHz mono, suona a 16 kHz mono.
+  - Tasti laterali: BOOT (GPIO0) e PWR (GPIO10). Pressione breve = Jarvis zitto. PWR tenuto a lungo spegne: non usarlo per altro.
+  - Riaccendere lo schermo con il primo tocco senza che quel tocco faccia altro.
+- **Segreti**: nome e password del Wi-Fi, indirizzo del computer di Jarvis (per esempio `http://192.168.1.20:8765`) e `OROLOGIO_TOKEN` vanno in `main/segreti.h`, che deve stare in `.gitignore`. Preparami un piccolo script che li chiede a me con l&#x27;input nascosto e scrive il file (la chiave la prende da sola dal `.env`). Spiegami come trovare l&#x27;indirizzo del computer e consigliami di **fissarlo nel modem** (così non cambia dopo un riavvio).
+- Metti tutto il progetto dell&#x27;orologio in una cartella nuova, ad esempio `orologio_esp/`, con un `LEGGIMI.md` semplice: come ricompilare, come ricaricare, cosa fare se qualcosa non va.
+
+## Parte 3 – Caricare il firmware sull&#x27;orologio
+1. **Prima di tutto la copia del software di fabbrica** (per poter tornare indietro): leggi tutta la memoria (16 MB) con esptool e salvala in un file fuori dalla cartella del progetto. Controlla che il file pesi 16 MB. 2. Collego l&#x27;orologio con il cavo USB-C: dimmi come riconoscere la porta giusta (Mac `/dev/cu.usbmodem…`, Windows `COM…`, Linux `/dev/ttyACM0`, e su Linux il permesso del gruppo `dialout`). Se non si collega: tenere premuto BOOT mentre si inserisce il cavo. 3. Compila e carica, poi apri il monitor seriale e leggi tu i messaggi: Wi-Fi collegato, Jarvis raggiunto, errori. 4. Prove che faccio io, una alla volta: schermo e ora → tengo il dito e chiedo «che ore sono?» → sento la risposta → seconda e terza pagina → schermo che si spegne e si riaccende → tasto laterale per zittirlo. 5. Alla fine: dimmi come tornare al software di fabbrica se un giorno lo voglio, e cancella eventuali file compilati che contengono la password del Wi-Fi fuori dalla cartella `build`.
+
+## Dopo (solo se te lo chiedo io)
+Orologio fuori casa (serve una rete privata tipo Tailscale: c&#x27;è un porting non ufficiale per ESP32, va valutato), batteria in percentuale, alzare il polso per accendere lo schermo, aggiornamenti via Wi-Fi, «Hey Jarvis» sull&#x27;orologio.
+
+Comincia controllando il computer e la versione di Jarvis, poi fammi un piano breve in 5 righe e aspetta il mio ok.
+</pre>
+  </section>
+
+  <footer>Creato da Andrea Buzzatti ·
+    <a href="https://www.youtube.com/@andreabuzzatti">YouTube</a> ·
+    <a href="https://www.instagram.com/andreabuzzatti">Instagram</a> ·
+    <a href="https://www.tiktok.com/@andreabuzzatti">TikTok</a></footer>
+</main>
+<script>
+document.getElementById('copia').onclick=async()=>{
+  const t=document.getElementById('prompt').textContent;
+  try{await navigator.clipboard.writeText(t)}
+  catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));
+    const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges()}
+  const f=document.getElementById('fatto');f.style.opacity=1;setTimeout(()=>f.style.opacity=0,2500)};
+</script>
+</body>
+</html>
