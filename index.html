@@ -31,6 +31,15 @@ h1{font:800 clamp(26px,7vw,44px) Orbitron,Menlo,monospace;letter-spacing:.22em;m
 .autore b{font:800 16px Orbitron,Menlo,monospace;letter-spacing:.12em;color:var(--ink)}
 .tasti{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .nota{color:var(--dim);font-size:12px;margin-top:10px}
+.galleria{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:0 0 6px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.galleria::-webkit-scrollbar{display:none}
+.galleria figure{flex:0 0 min(78%,340px);margin:0;scroll-snap-align:center}
+.galleria img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;border:1px solid var(--bordo);
+  box-shadow:0 0 26px rgba(var(--rgb1),.18);cursor:zoom-in;background:#06121f}
+.galleria figcaption{color:var(--dim);font-size:13px;text-align:center;margin-top:6px}
+#grande{position:fixed;inset:0;background:rgba(2,6,12,.94);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out;padding:16px}
+#grande img{max-width:100%;max-height:100%;border-radius:12px}
 section{background:var(--vetro);border:1px solid var(--bordo);border-radius:18px;padding:18px 20px;margin:14px 0;
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 h2{margin:0 0 10px;font:600 12px Orbitron,Menlo,monospace;letter-spacing:.3em;color:var(--c1)}
@@ -147,7 +156,12 @@ Comincia controllando il computer e la versione di Jarvis, poi fammi un piano br
     <a href="https://www.tiktok.com/@andreabuzzatti">TikTok</a> ·
     <a href="https://github.com/AndreaBuzzatti/jarvis-base">Jarvis Base</a></footer>
 </main>
+<div id="grande"><img alt=""></div>
 <script>
+// foto: un tocco la apre grande, un altro la chiude
+const grande=document.getElementById('grande');
+document.querySelectorAll('.galleria img').forEach(i=>i.onclick=()=>{grande.firstChild.src=i.src;grande.firstChild.alt=i.alt;grande.style.display='flex'});
+grande.onclick=()=>grande.style.display='none';
 // il globo di MARK II: particelle su una sfera che gira; al tocco accelera e diventa arancione per un attimo
 const cv=document.getElementById('globo'),g=cv.getContext('2d'),P=[];
 for(let i=0;i<320;i++){const u=Math.random()*2-1,a=Math.random()*Math.PI*2;P.push([Math.sqrt(1-u*u)*Math.cos(a),u,Math.sqrt(1-u*u)*Math.sin(a)])}
