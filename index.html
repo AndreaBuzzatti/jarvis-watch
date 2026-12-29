@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#02060c">
-<title>Jarvis Watch 2.0 – installa Jarvis sul tuo orologio</title>
+<title>Jarvis Watch 2.1 – installa Jarvis sul tuo orologio</title>
 <meta name="description" content="Il prompt per installare Jarvis sull'orologio Waveshare ESP32-S3-Touch-AMOLED-2.06 con Claude Code.">
-<meta property="og:title" content="JARVIS WATCH 2.0 – Jarvis al polso">
+<meta property="og:title" content="JARVIS WATCH 2.1 – Jarvis al polso">
 <meta property="og:description" content="Ora anche fuori casa e con meno consumi: il prompt per installarlo, passo per passo.">
 <meta property="og:image" content="https://andreabuzzatti.github.io/jarvis-watch/anteprima.png">
 <meta property="og:url" content="https://andreabuzzatti.github.io/jarvis-watch/">
@@ -62,23 +62,28 @@ footer{text-align:center;color:var(--dim);font-size:13px;margin-top:28px}
 <main>
   <div class="alto">
     <canvas id="globo" width="380" height="380" aria-label="Il globo di Jarvis"></canvas>
-    <h1>JARVIS WATCH <span class="due">2.0</span></h1>
+    <h1>JARVIS WATCH <span class="due">2.1</span></h1>
     <div class="sotto">Jarvis al polso: tieni il dito sul globo, parla, e ti risponde dall'orologio. Ora anche fuori casa.</div>
   </div>
 <div class="galleria"><figure><img src="foto/01.jpg" alt="Tieni il dito sul globo e parla" loading="lazy"><figcaption>Tieni il dito sul globo e parla</figcaption></figure><figure><img src="foto/02.jpg" alt="Jarvis ti ascolta" loading="lazy"><figcaption>Jarvis ti ascolta</figcaption></figure><figure><img src="foto/03.jpg" alt="Ti risponde dall&#x27;orologio" loading="lazy"><figcaption>Ti risponde dall&#x27;orologio</figcaption></figure><figure><img src="foto/04.jpg" alt="Il volume sui tasti laterali" loading="lazy"><figcaption>Il volume sui tasti laterali</figcaption></figure></div>
   <section class="novita">
-    <h2>NOVITÀ DELLA 2.0</h2>
+    <h2>NOVITÀ DELLA 2.1</h2>
     <ul>
-      <li><b>Funziona anche fuori casa</b>, dall'hotspot del telefono, con una rete privata gratuita (Tailscale).
-        Nella prima versione l'orologio funzionava solo in casa.</li>
-      <li><b>Consuma meno</b>: a schermo spento il processore dorme, microfono e altoparlante si accendono solo quando servono.</li>
+      <li><b>Wi-Fi che si riposa</b>: a schermo spento si spegne per 10 minuti alla volta. Tocchi l'orologio e si ricollega da solo,
+        mentre stai già parlando.</li>
+      <li><b>Aggiornamenti senza cavo</b>: dal Wi-Fi di casa. Se qualcosa va storto, torna alla versione di prima.</li>
+      <li><b>Di notte tace</b>: dalle 23 alle 7 niente avvisi, li ritrovi al mattino.</li>
+    </ul>
+    <h2 style="margin-top:18px">DALLA 2.0</h2>
+    <ul>
+      <li><b>Funziona anche fuori casa</b>, dall'hotspot del telefono, con una rete privata gratuita (Tailscale).</li>
+      <li><b>Consuma molto meno</b>: sul mio orologio, a schermo spento, la 2.0 consumava già meno della metà della prima versione.</li>
       <li><b>Volume sui tasti laterali</b>: con <b>PWR</b> lo alzi, con <b>BOOT</b> lo abbassi. Se Jarvis sta parlando,
         tutti e due lo zittiscono.</li>
       <li><b>Una sola pagina</b>, più semplice: ora, batteria, globo animato e risposta.</li>
-      <li><b>Schermo spento dopo 10 secondi</b>; il primo tocco lo riaccende e basta.</li>
-      <li><b>Avvisi più leggeri</b>: a schermo spento arrivano entro 2 minuti in casa e 10 fuori.</li>
     </ul>
-    <div class="nota"><b>Hai già la prima versione?</b> Copia il prompt nuovo e incollalo nella cartella del tuo Jarvis: l'AI
+    <div class="nota">A schermo spento gli avvisi possono arrivare con 10 minuti di ritardo: è il prezzo della batteria.</div>
+    <div class="nota"><b>Hai già una versione precedente?</b> Copia il prompt nuovo e incollalo nella cartella del tuo Jarvis: l'AI
       parte da quello che hai e aggiunge solo quello che manca.</div>
   </section>
 
@@ -119,7 +124,7 @@ footer{text-align:center;color:var(--dim);font-size:13px;margin-top:28px}
   <section>
     <div class="riga"><h2 style="margin:0">IL PROMPT</h2>
       <span><span id="fatto">Copiato ✓</span> <button class="tasto" id="copia">Copia il prompt</button></span></div>
-    <pre id="prompt">Voglio installare **Jarvis Watch 2.0** sul mio orologio (o aggiornarlo, se c&#x27;è già la versione 1). Sei in questa cartella, dove c&#x27;è il mio Jarvis (il progetto Jarvis MARK II di Andrea Buzzatti, github.com/AndreaBuzzatti/jarvis: assistente in italiano, server Python `server.py` sulla porta 8765, cervello Groq/Gemini, voce Kokoro locale, `.env` con le impostazioni). L&#x27;orologio è un **Waveshare ESP32-S3-Touch-AMOLED-2.06** (ESP32-S3, 16 MB flash, 8 MB PSRAM, schermo AMOLED 410×502 QSPI con touch, microfono e altoparlante, due tasti laterali BOOT e PWR, batteria).
+    <pre id="prompt">Voglio installare **Jarvis Watch 2.1** sul mio orologio (o aggiornarlo, se c&#x27;è già la versione 1 o la 2.0). Sei in questa cartella, dove c&#x27;è il mio Jarvis (il progetto Jarvis MARK II di Andrea Buzzatti, github.com/AndreaBuzzatti/jarvis: assistente in italiano, server Python `server.py` sulla porta 8765, cervello Groq/Gemini, voce Kokoro locale, `.env` con le impostazioni). L&#x27;orologio è un **Waveshare ESP32-S3-Touch-AMOLED-2.06** (ESP32-S3, 16 MB flash, 8 MB PSRAM, schermo AMOLED 410×502 QSPI con touch, microfono e altoparlante, due tasti laterali BOOT e PWR, batteria).
 
 ## Chi sono e come devi lavorare
 - **Non sono un programmatore.** Parlami in italiano semplice, frasi brevi, niente termini tecnici senza spiegarli.
@@ -128,11 +133,11 @@ footer{text-align:center;color:var(--dim);font-size:13px;margin-top:28px}
 - **Segreti**: non mostrarmi mai il contenuto del file `.env` né password e chiavi, e non chiedermele in chat. Password del Wi-Fi e chiave dell&#x27;orologio vanno in file che non finiscono mai su GitHub (aggiungili a `.gitignore`).
 - **Non toccare il resto di Jarvis**: aggiungi file nuovi e solo le poche righe necessarie in `server.py`. Prima di modificare un file esistente, fanne una copia (`nomefile.prima_orologio`).
 - Usa solo cose **gratuite**. Niente servizi a pagamento, niente account nuovi.
-- **Se c&#x27;è già Jarvis Watch 1** (cartella `orologio_esp/` e `orologio.py`): non rifare tutto. Leggi quello che c&#x27;è, fanne una copia, dimmi cosa manca rispetto a questo testo e aggiungilo un pezzo alla volta.
+- **Se c&#x27;è già Jarvis Watch 1 o 2.0** (cartella `orologio_esp/` e `orologio.py`): non rifare tutto. Leggi quello che c&#x27;è, fanne una copia, dimmi cosa manca rispetto a questo testo e aggiungilo un pezzo alla volta.
 - Se qualcosa non è chiaro o un passo fallisce due volte, **fermati e spiegami** invece di tentare a caso.
 
 ## Cosa deve fare l&#x27;orologio
-1. **Una pagina sola**: ora grande, percentuale della batteria e un globo/nucleo animato con i colori di Jarvis: un colore a riposo, un altro mentre ascolta, pensa o parla, rosso se c&#x27;è un errore. In basso, piccola, la rete in uso («casa», «hotspot», «senza rete»). Niente altre pagine: ogni schermata in più consuma. 2. **Parlare**: tengo il dito sul globo e parlo (massimo 15 secondi); quando alzo il dito l&#x27;audio va a Jarvis, sullo schermo compaiono la frase capita e la risposta, e la risposta **si sente dall&#x27;altoparlante** dell&#x27;orologio, pezzo per pezzo, mentre arriva. 3. **I due tasti laterali**: di solito regolano il **volume**: **PWR lo alza, BOOT lo abbassa** (10% per volta, con una barra che compare per 2 secondi, un bip di prova e il valore ricordato anche da spento). **Se Jarvis sta ascoltando, pensando o parlando, qualunque dei due lo zittisce.** 4. **Avvisi** (per esempio email importanti): compaiono sul globo e si sentono. 5. **Schermo spento dopo 10 secondi** senza tocchi; il primo tocco lo riaccende soltanto (non deve far partire comandi). 6. **Funziona anche fuori casa**, dall&#x27;hotspot del telefono (Parte 4), ma solo dopo che in casa va tutto bene.
+1. **Una pagina sola**: ora grande, percentuale della batteria e un globo/nucleo animato con i colori di Jarvis: un colore a riposo, un altro mentre ascolta, pensa o parla, rosso se c&#x27;è un errore. In basso, piccola, la rete in uso («casa», «hotspot», «senza rete»). Niente altre pagine: ogni schermata in più consuma. 2. **Parlare**: tengo il dito sul globo e parlo (massimo 15 secondi); quando alzo il dito l&#x27;audio va a Jarvis, sullo schermo compaiono la frase capita e la risposta, e la risposta **si sente dall&#x27;altoparlante** dell&#x27;orologio, pezzo per pezzo, mentre arriva. 3. **I due tasti laterali**: di solito regolano il **volume**: **PWR lo alza, BOOT lo abbassa** (10% per volta, con una barra che compare per 2 secondi, un bip di prova e il valore ricordato anche da spento). **Se Jarvis sta ascoltando, pensando o parlando, qualunque dei due lo zittisce.** 4. **Avvisi** (per esempio email importanti): compaiono sul globo e si sentono. A schermo spento arrivano entro 10 minuti. 5. **Schermo spento dopo 10 secondi** senza tocchi; il primo tocco lo riaccende soltanto (non deve far partire comandi). 6. **Funziona anche fuori casa**, dall&#x27;hotspot del telefono (Parte 4), ma solo dopo che in casa va tutto bene.
 
 ## Parte 1 – Il computer (il server di Jarvis)
 Crea un file nuovo `orologio.py` e aggiungi a `server.py` solo le righe per queste strade:
@@ -156,7 +161,11 @@ Crea un file nuovo `orologio.py` e aggiungi a `server.py` solo le righe per ques
   - A schermo spento: pannello spento, animazione ferma, LVGL fermo (il suo orologio interno sveglia il processore ogni 5 ms). Il tocco che riaccende si legge dal chip del touch circa 10 volte al secondo.
   - I piedini di schermo, touch e amplificatore devono restare come sono anche nel sonno (`gpio_sleep_sel_dis`).
   - Globo a circa 12 fotogrammi al secondo a riposo e 25 quando Jarvis lavora; sfondo nero (sull&#x27;AMOLED non consuma).
-  - Avvisi: controllo ogni 15 secondi a schermo acceso, ogni 2 minuti a schermo spento in casa, ogni 10 fuori casa.
+  - **Wi-Fi a riposo**: a schermo spento il Wi-Fi si SPEGNE del tutto (`esp_wifi_stop`) per 10 minuti, si riaccende per i pochi secondi che servono a controllare gli avvisi (al massimo 2 minuti se la rete non si trova) e si rispegne. A schermo acceso gli avvisi si controllano ogni 15 secondi.
+  - Un tocco lo riaccende subito. La domanda si registra nell&#x27;orologio, quindi posso parlare mentre si collega: prima di mandarla aspetta la rete (fino a 20 secondi) invece di dire «non trovo Jarvis».
+  - Per ricollegarsi in fretta richiede subito l&#x27;indirizzo di prima (`CONFIG_LWIP_DHCP_RESTORE_LAST_IP` e `CONFIG_LWIP_DHCP_DOES_NOT_CHECK_OFFERED_IP`).
+  - **Hotspot**: il telefono può nasconderlo quando nessuno lo usa. Se dopo un riposo non lo ritrova entro 30 secondi, fuori casa non spegnere più il Wi-Fi fino al prossimo riavvio.
+  - **Di notte** (dalle 23 alle 7) nessun controllo; gli avvisi arrivati nel frattempo al mattino si vedono, senza voce.
   - Senza rete non riprovare di continuo: qualche tentativo veloce, poi uno ogni tanto; subito quando si riaccende lo schermo.
 - **Segreti**: nome e password del Wi-Fi di casa e dell&#x27;hotspot del telefono, indirizzo del computer di Jarvis (per esempio `http://192.168.1.20:8765`) e `OROLOGIO_TOKEN` vanno in `main/segreti.h`, che deve stare in `.gitignore`. Preparami un piccolo script che li chiede a me con l&#x27;input nascosto e scrive il file (la chiave la prende da sola dal `.env`). Spiegami come trovare l&#x27;indirizzo del computer e consigliami di **fissarlo nel modem** (così non cambia dopo un riavvio).
 - Metti tutto il progetto dell&#x27;orologio in una cartella nuova, ad esempio `orologio_esp/`, con un `LEGGIMI.md` semplice: come ricompilare, come ricaricare, cosa fare se qualcosa non va.
@@ -174,8 +183,14 @@ Fuori casa l&#x27;orologio usa l&#x27;**hotspot del telefono** e raggiunge Jarvi
 - **iPhone**: in Impostazioni → Hotspot personale va acceso **«Massimizza compatibilità»**: l&#x27;orologio vede solo le reti a 2,4 GHz. Se scrive «senza rete», aprire quella schermata e aspettare un minuto. Su Android: banda dell&#x27;hotspot a 2,4 GHz.
 - Prova finale: spengo il Wi-Fi di casa sul telefono, accendo l&#x27;hotspot, mi allontano e faccio una domanda.
 
+## Parte 5 – Aggiornamenti senza cavo (alla fine, quando tutto il resto funziona)
+Così il cavo serve solo la prima volta. La tabella delle partizioni deve avere `ota_0` e `ota_1`.
+- **Computer**: quando prepari una versione nuova, `/orologio/avvisi` ne dice il numero e `GET /orologio/firmware` dà il file. Stessa chiave `X-Orologio`. Il file contiene la password del Wi-Fi: mai su GitHub, e leggibile solo da me.
+- **Orologio**: se il numero è diverso dal suo la scarica (`esp_ota`), **solo dal Wi-Fi di casa** e con il cavo o almeno il 40% di batteria, la controlla e riparte. Avvisami sullo schermo mentre lo fa.
+- **Ritorno automatico**: attiva `CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE` e conferma la versione nuova solo dopo che ha parlato con Jarvis; se non ci riesce, al riavvio torna quella di prima. Questa impostazione va caricata col cavo la prima volta.
+
 ## Dopo (solo se te lo chiedo io)
-Alzare il polso per accendere lo schermo, aggiornamenti via Wi-Fi, «Hey Jarvis» sull&#x27;orologio.
+Alzare il polso per accendere lo schermo, «Hey Jarvis» sull&#x27;orologio.
 
 Comincia controllando il computer e la versione di Jarvis, poi fammi un piano breve in 5 righe e aspetta il mio ok.
 </pre>
